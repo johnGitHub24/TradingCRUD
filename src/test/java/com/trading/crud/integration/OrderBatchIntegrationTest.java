@@ -16,8 +16,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * 【職責】訂單批次 API 整合測試：全成功 201、部分失敗 207、驗證失敗 400、批次刪除。
- * 【技巧】MockMvc + ADMIN JWT；每測前清空 orders。
- * 【概念】保護「盡力而為」批次契約：部分失敗仍保留成功筆。
+ * <p>【技巧】MockMvc + ADMIN JWT；每測前清空 orders。
+ * <p>【概念】保護「盡力而為」批次契約：部分失敗仍保留成功筆。
  */
 class OrderBatchIntegrationTest extends IntegrationTestBase {
 
@@ -34,7 +34,7 @@ class OrderBatchIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE BATCH-001：三筆皆合法 → 201、succeeded=3。
-     * Given: ADMIN + 合法批次 JSON；When: POST /batch；Then: 201 且 DB 有 3 筆。
+     * <br>Given: ADMIN + 合法批次 JSON；When: POST /batch；Then: 201 且 DB 有 3 筆。
      */
     @Test
     void BATCH_001_allValid_returns201() throws Exception {
@@ -52,8 +52,8 @@ class OrderBatchIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE BATCH-006 / SVC-002：批次內重複 clientOrderId → 207、部分成功。
-     * Given: 含重複鍵的批次；When: POST /batch；Then: 207、succeeded=2、failed=1、DB=2。
-     * 【技巧驗證】HTTP 207 Multi-Status 表達部分失敗。
+     * <br>Given: 含重複鍵的批次；When: POST /batch；Then: 207、succeeded=2、failed=1、DB=2。
+     * <p>【技巧驗證】HTTP 207 Multi-Status 表達部分失敗。
      */
     @Test
     void BATCH_006_partialDuplicate_returns207MultiStatus() throws Exception {
@@ -71,7 +71,7 @@ class OrderBatchIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE BATCH-003：空清單 → 400 VALIDATION_FAILED（單元層驗證 requested=0）。
-     * Given: orders 空；When: POST /batch；Then: 400。
+     * <br>Given: orders 空；When: POST /batch；Then: 400。
      */
     @Test
     void BATCH_003_emptyList_returns400() throws Exception {
@@ -85,7 +85,7 @@ class OrderBatchIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE BATCH-007：刪除混合存在／不存在 ID → 207。
-     * Given: 先建批再刪 [存在, 999999]；When: DELETE /batch；Then: 207、各 1 成敗。
+     * <br>Given: 先建批再刪 [存在, 999999]；When: DELETE /batch；Then: 207、各 1 成敗。
      */
     @Test
     void BATCH_007_delete_mixedExisting_returns207() throws Exception {
@@ -113,7 +113,7 @@ class OrderBatchIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE BATCH-008：刪除皆存在 → 200。
-     * Given: 建 3 筆後刪其中 2；When: DELETE /batch；Then: 200、剩 1 筆。
+     * <br>Given: 建 3 筆後刪其中 2；When: DELETE /batch；Then: 200、剩 1 筆。
      */
     @Test
     void BATCH_008_delete_allValid_returns200() throws Exception {

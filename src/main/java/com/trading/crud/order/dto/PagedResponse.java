@@ -4,8 +4,8 @@ import java.util.List;
 
 /**
  * 【職責】通用分頁回應包裝：目前頁資料 + 分頁中繼資料。
- * 【技巧】泛型 {@code <T>}；內嵌 {@link PageMeta}；工廠方法 {@link PageMeta#of}。
- * 【概念】data 與 meta 分開，前端可用 meta.total 算總頁數，不必另開 count API。
+ * <p>【技巧】泛型 {@code <T>}；內嵌 {@link PageMeta}；工廠方法 {@link PageMeta#of}。
+ * <p>【概念】data 與 meta 分開，前端可用 meta.total 算總頁數，不必另開 count API。
  *
  * @param <T> 資料列類型（例如 {@link OrderResponse}）
  */
@@ -47,8 +47,8 @@ public class PagedResponse<T> {
 
     /**
      * 【職責】分頁中繼資料（頁碼、每頁筆數、總筆數）。
-     * 【技巧】靜態內部類；{@link #of} 工廠方法簡化建立。
-     * 【概念】total 是符合篩選的總筆數，不是目前頁的 size。
+     * <p>【技巧】靜態內部類；{@link #of} 工廠方法簡化建立。
+     * <p>【概念】total 是符合篩選的總筆數，不是目前頁的 size。
      */
     public static class PageMeta {
         /** 目前頁碼，從 0 開始 */

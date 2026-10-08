@@ -4,9 +4,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
  * 【職責】預設管理員帳密設定（{@code app.admin.*}），供 DataSeeder 建立種子 ADMIN。
- * 【技巧】{@code @ConfigurationProperties(prefix = "app.admin")} 綁定 yml。
- * 【概念】僅用於「首次啟動、尚無帳號」的開發便利；正式環境應用環境變數覆寫並盡快改密。
- * 【邊界】不負責登入驗證本身。
+ * <p>【技巧】{@code @ConfigurationProperties(prefix = "app.admin")} 綁定 yml。
+ * <p>【概念】僅用於「首次啟動、尚無帳號」的開發便利；正式環境應用環境變數覆寫並盡快改密。
+ * <p>【邊界】不負責登入驗證本身。
  */
 @ConfigurationProperties(prefix = "app.admin")
 public class AdminProperties {

@@ -18,8 +18,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * 【職責】單元測試 CreateOrderRequest 的 Bean Validation 約束。
- * 【技巧】純 Validator（無 Spring 容器）；{@code @Tag("unit")}。
- * 【概念】在進整合測試前先鎖住 DTO 驗證規則，失敗成本更低。
+ * <p>【技巧】純 Validator（無 Spring 容器）；{@code @Tag("unit")}。
+ * <p>【概念】在進整合測試前先鎖住 DTO 驗證規則，失敗成本更低。
  */
 @Tag("unit")
 class CreateOrderRequestValidationTest {
@@ -50,7 +50,7 @@ class CreateOrderRequestValidationTest {
 
     /**
      * CASE DTO-001 / ORDER-001：合法請求無違規。
-     * Given: 完整合法欄位；When: validate；Then: violations 為空。
+     * <br>Given: 完整合法欄位；When: validate；Then: violations 為空。
      */
     @Test
     void DTO_001_validRequest_hasNoViolations() {
@@ -60,7 +60,7 @@ class CreateOrderRequestValidationTest {
 
     /**
      * CASE DTO-002 / ORDER-003：缺 clientOrderId 有違規。
-     * Given: clientOrderId=null；When: validate；Then: 違規欄位含 clientOrderId。
+     * <br>Given: clientOrderId=null；When: validate；Then: 違規欄位含 clientOrderId。
      */
     @Test
     void DTO_002_missingClientOrderId_hasViolation() {
@@ -73,8 +73,8 @@ class CreateOrderRequestValidationTest {
 
     /**
      * CASE DTO-003 / ORDER-004：quantity ≤ 0 有違規。
-     * Given: quantity=-1；When: validate；Then: 違規欄位含 quantity。
-     * 【技巧驗證】{@code @DecimalMin(inclusive=false)} 擋非正數。
+     * <br>Given: quantity=-1；When: validate；Then: 違規欄位含 quantity。
+     * <p>【技巧驗證】{@code @DecimalMin(inclusive=false)} 擋非正數。
      */
     @Test
     void DTO_003_nonPositiveQuantity_hasViolation() {

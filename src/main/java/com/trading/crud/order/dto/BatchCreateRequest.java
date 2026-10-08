@@ -8,9 +8,9 @@ import java.util.List;
 
 /**
  * 【職責】批次建立訂單請求 DTO（POST {@code /api/v1/orders/batch}）。
- * 【技巧】{@code @Valid} 巢狀驗證每筆 {@link CreateOrderRequest}；{@code @Size(max = 500)} 限制單次筆數。
- * 【概念】巢狀 {@code @Valid} 讓「外層清單＋內層欄位」一次驗證，避免只檢查清單非空卻漏掉單筆欄位。
- * 【邊界】不含批次結果彙總（見 {@link BatchResult}）。
+ * <p>【技巧】{@code @Valid} 巢狀驗證每筆 {@link CreateOrderRequest}；{@code @Size(max = 500)} 限制單次筆數。
+ * <p>【概念】巢狀 {@code @Valid} 讓「外層清單＋內層欄位」一次驗證，避免只檢查清單非空卻漏掉單筆欄位。
+ * <p>【邊界】不含批次結果彙總（見 {@link BatchResult}）。
  */
 public class BatchCreateRequest {
 

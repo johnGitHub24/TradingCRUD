@@ -13,8 +13,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * 【職責】安全整合測試：無 Token 401、USER 寫入 403、USER 讀取允許、無效 Token 401。
- * 【技巧】MockMvc + ensureUser 種子一般使用者；驗證 @PreAuthorize 與 EntryPoint。
- * 【概念】區分 401（未認證）與 403（已認證但權限不足）。
+ * <p>【技巧】MockMvc + ensureUser 種子一般使用者；驗證 @PreAuthorize 與 EntryPoint。
+ * <p>【概念】區分 401（未認證）與 403（已認證但權限不足）。
  */
 class SecurityIntegrationTest extends IntegrationTestBase {
 
@@ -29,7 +29,7 @@ class SecurityIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE SEC-001 / AUTH-005：無 Token 存取受保護端點 → 401 UNAUTHORIZED。
-     * Given: 無 Authorization；When: GET /orders；Then: 401。
+     * <br>Given: 無 Authorization；When: GET /orders；Then: 401。
      */
     @Test
     void SEC_001_noToken_protectedEndpoint_returns401() throws Exception {
@@ -40,8 +40,8 @@ class SecurityIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE SEC-002：USER 角色寫入 → 403 FORBIDDEN。
-     * Given: trader JWT；When: POST /orders；Then: 403。
-     * 【技巧驗證】@PreAuthorize("hasRole('ADMIN')") 擋下非 ADMIN。
+     * <br>Given: trader JWT；When: POST /orders；Then: 403。
+     * <p>【技巧驗證】@PreAuthorize("hasRole('ADMIN')") 擋下非 ADMIN。
      */
     @Test
     void SEC_002_userRole_writeEndpoint_returns403() throws Exception {
@@ -57,7 +57,7 @@ class SecurityIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE SEC-003：USER 角色讀取允許。
-     * Given: trader JWT；When: GET /orders；Then: 200。
+     * <br>Given: trader JWT；When: GET /orders；Then: 200。
      */
     @Test
     void SEC_003_userRole_readEndpoint_isAllowed() throws Exception {
@@ -69,7 +69,7 @@ class SecurityIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE SEC-004 / JWT-002 / JWT-003：無效 Token → 401。
-     * Given: Bearer not-a-real-token；When: GET /orders；Then: 401。
+     * <br>Given: Bearer not-a-real-token；When: GET /orders；Then: 401。
      */
     @Test
     void SEC_004_invalidToken_returns401() throws Exception {

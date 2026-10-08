@@ -5,9 +5,9 @@ import java.util.List;
 
 /**
  * 【職責】批次操作結果彙總：成功／失敗筆數與明細。
- * 【技巧】{@link #addSuccess}／{@link #addFailure} 累加計數；內嵌 {@link Item} 描述單筆失敗。
- * 【概念】採「盡力而為」——單筆失敗不 rollback 整批，呼叫端依 succeeded／failed 決定後續。
- * 【邊界】不含 HTTP 狀態碼選擇（由 Controller 依 failed 是否為 0 決定 201／200／207）。
+ * <p>【技巧】{@link #addSuccess}／{@link #addFailure} 累加計數；內嵌 {@link Item} 描述單筆失敗。
+ * <p>【概念】採「盡力而為」——單筆失敗不 rollback 整批，呼叫端依 succeeded／failed 決定後續。
+ * <p>【邊界】不含 HTTP 狀態碼選擇（由 Controller 依 failed 是否為 0 決定 201／200／207）。
  */
 public class BatchResult {
 
@@ -24,8 +24,8 @@ public class BatchResult {
 
     /**
      * 【職責】記錄一筆成功。
-     * 【技巧】succeeded++，並把 id 加入 createdIds（刪除場景亦複用此清單）。
-     * 【概念】統一成功路徑，方便 Controller 只看計數決定 HTTP 狀態。
+     * <p>【技巧】succeeded++，並把 id 加入 createdIds（刪除場景亦複用此清單）。
+     * <p>【概念】統一成功路徑，方便 Controller 只看計數決定 HTTP 狀態。
      *
      * @param id 成功建立的訂單 ID，或刪除成功的 ID
      */
@@ -38,8 +38,8 @@ public class BatchResult {
 
     /**
      * 【職責】記錄一筆失敗。
-     * 【技巧】failed++ 並新增 {@link Item}（index／reference／reason）。
-     * 【概念】保留請求清單索引，前端可對應原資料列顯示錯誤。
+     * <p>【技巧】failed++ 並新增 {@link Item}（index／reference／reason）。
+     * <p>【概念】保留請求清單索引，前端可對應原資料列顯示錯誤。
      *
      * @param index     請求清單中的索引（0-based）
      * @param reference clientOrderId 或 id 字串
@@ -92,8 +92,8 @@ public class BatchResult {
 
     /**
      * 【職責】單筆批次失敗明細。
-     * 【技巧】靜態內部類，隨 BatchResult 一併序列化為 JSON。
-     * 【概念】index 對應請求陣列位置；reference 方便除錯（clientOrderId 或 id）。
+     * <p>【技巧】靜態內部類，隨 BatchResult 一併序列化為 JSON。
+     * <p>【概念】index 對應請求陣列位置；reference 方便除錯（clientOrderId 或 id）。
      */
     public static class Item {
         /** 請求清單中的索引（0-based），方便前端對應原資料列 */

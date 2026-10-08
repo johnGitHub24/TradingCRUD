@@ -10,9 +10,9 @@ import java.time.OffsetDateTime;
 
 /**
  * 【職責】使用者 JPA 實體，對應資料表 {@code app_users}。
- * 【技巧】密碼存 BCrypt 雜湊於 {@code passwordHash}；角色 {@code @Enumerated(STRING)}。
- * 【概念】Entity＝資料庫一列的物件映射。登入由 {@link com.trading.crud.security.AppUserDetailsService} 載入。
- * 【邊界】不含註冊／改密 API（本專案以 DataSeeder 種子為主）。
+ * <p>【技巧】密碼存 BCrypt 雜湊於 {@code passwordHash}；角色 {@code @Enumerated(STRING)}。
+ * <p>【概念】Entity＝資料庫一列的物件映射。登入由 {@link com.trading.crud.security.AppUserDetailsService} 載入。
+ * <p>【邊界】不含註冊／改密 API（本專案以 DataSeeder 種子為主）。
  */
 @Getter
 @Setter

@@ -41,8 +41,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * 【職責】OrderService 單元測試：公開 CRUD／批次方法至少一測，與整合層同 Case ID。
- * 【技巧】Mockito：{@code @Mock} Repository、{@code @Spy} 真實 Mapper、{@code @InjectMocks} Service。
- * 【概念】不啟動 Spring／DB，專注商業規則；save stub 模擬指派 id。
+ * <p>【技巧】Mockito：{@code @Mock} Repository、{@code @Spy} 真實 Mapper、{@code @InjectMocks} Service。
+ * <p>【概念】不啟動 Spring／DB，專注商業規則；save stub 模擬指派 id。
  */
 @Tag("unit")
 @ExtendWith(MockitoExtension.class)
@@ -93,7 +93,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-001：create 合法請求回傳已指派 id 的 NEW 訂單。
-     * Given: clientOrderId 不存在；When: create；Then: id 非空、status=NEW。
+     * <br>Given: clientOrderId 不存在；When: create；Then: id 非空、status=NEW。
      */
     @Test
     void ORDER_001_create_returnsPersistedNewOrder() {
@@ -108,7 +108,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-002：getById 找到訂單。
-     * Given: Repository 回傳 id=7；When: getById(7)；Then: 回應 id／symbol 正確。
+     * <br>Given: Repository 回傳 id=7；When: getById(7)；Then: 回應 id／symbol 正確。
      */
     @Test
     void ORDER_002_getById_returnsMappedResponse() {
@@ -123,7 +123,7 @@ class OrderServiceTest {
 
     /**
      * CASE SVC-001 / ORDER-006：create 遇已存在 clientOrderId 拋 DuplicateResourceException。
-     * Given: existsByClientOrderId=true；When: create；Then: 拋衝突例外。
+     * <br>Given: existsByClientOrderId=true；When: create；Then: 拋衝突例外。
      */
     @Test
     void SVC_001_ORDER_006_create_duplicateClientOrderId_throws() {
@@ -135,7 +135,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-005：update 覆寫欄位後回傳。
-     * Given: 既有訂單；When: update symbol/side/status；Then: 回應已變更。
+     * <br>Given: 既有訂單；When: update symbol/side/status；Then: 回應已變更。
      */
     @Test
     void ORDER_005_update_overwritesMutableFields() {
@@ -157,7 +157,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-007：delete 找不到則拋 ResourceNotFoundException。
-     * Given: findById 空；When: delete(99)；Then: ORDER_NOT_FOUND 語意例外。
+     * <br>Given: findById 空；When: delete(99)；Then: ORDER_NOT_FOUND 語意例外。
      */
     @Test
     void ORDER_007_delete_missingId_throwsNotFound() {
@@ -169,7 +169,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-008：list 夾緊異常 page／size 後回分頁 meta。
-     * Given: search 回 1 筆；When: list(page=-1, size=0)；Then: meta.page=0、size=1。
+     * <br>Given: search 回 1 筆；When: list(page=-1, size=0)；Then: meta.page=0、size=1。
      */
     @Test
     void ORDER_008_list_clampsPageAndSize() {
@@ -187,7 +187,7 @@ class OrderServiceTest {
 
     /**
      * CASE BATCH-001：batchCreate 全合法 → 全部成功。
-     * Given: 兩筆不重複且 DB 無衝突；When: batchCreate；Then: succeeded=2、failed=0。
+     * <br>Given: 兩筆不重複且 DB 無衝突；When: batchCreate；Then: succeeded=2、failed=0。
      */
     @Test
     void BATCH_001_batchCreate_allValid_countsSuccess() {
@@ -206,8 +206,8 @@ class OrderServiceTest {
 
     /**
      * CASE SVC-002 / BATCH-006：batchCreate 批次內重複鍵 → 成功／失敗分開計數。
-     * Given: orders=[a,a,b]、DB 無衝突；When: batchCreate；Then: succeeded=2、failed=1。
-     * 【技巧驗證】HashSet 偵測批次內重複，不因一筆失敗中斷整批。
+     * <br>Given: orders=[a,a,b]、DB 無衝突；When: batchCreate；Then: succeeded=2、failed=1。
+     * <p>【技巧驗證】HashSet 偵測批次內重複，不因一筆失敗中斷整批。
      */
     @Test
     void SVC_002_BATCH_006_batchCreate_partialDuplicate_countsSuccessAndFailureSeparately() {
@@ -226,7 +226,7 @@ class OrderServiceTest {
 
     /**
      * CASE BATCH-007：batchDelete 混合存在／不存在 ID。
-     * Given: id=1 存在、999 不存在；When: batchDelete；Then: succeeded=1、failed=1。
+     * <br>Given: id=1 存在、999 不存在；When: batchDelete；Then: succeeded=1、failed=1。
      */
     @Test
     void BATCH_007_batchDelete_mixedExisting_countsSeparately() {
@@ -246,7 +246,7 @@ class OrderServiceTest {
 
     /**
      * CASE BATCH-008：batchDelete 皆存在 → 全成功。
-     * Given: 兩個 id 都 exists；When: batchDelete；Then: failed=0。
+     * <br>Given: 兩個 id 都 exists；When: batchDelete；Then: failed=0。
      */
     @Test
     void BATCH_008_batchDelete_allExisting_succeeds() {
@@ -264,7 +264,7 @@ class OrderServiceTest {
 
     /**
      * CASE BATCH-003：空清單交給 Service 仍彙總 requested=0（HTTP 400 由 @Valid 擋在整合層）。
-     * Given: orders=[]；When: batchCreate；Then: requested=0、無成功無失敗。
+     * <br>Given: orders=[]；When: batchCreate；Then: requested=0、無成功無失敗。
      */
     @Test
     void BATCH_003_batchCreate_emptyList_requestedZero() {

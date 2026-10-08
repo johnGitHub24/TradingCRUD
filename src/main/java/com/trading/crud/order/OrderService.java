@@ -19,9 +19,9 @@ import java.util.Set;
 
 /**
  * 【職責】訂單商業邏輯：CRUD、分頁查詢、批次建立／刪除、clientOrderId 唯一性驗證。
- * 【技巧】類別 {@code @Transactional}；唯讀方法 {@code readOnly = true}；透過 {@link OrderMapper} 轉換。
- * 【概念】交易邊界在 Service：寫入失敗可 rollback。HTTP 狀態碼由 Controller 組裝；權限由 Security 判斷。
- * 【邊界】不負責 JWT 解析、不直接回 HTTP。
+ * <p>【技巧】類別 {@code @Transactional}；唯讀方法 {@code readOnly = true}；透過 {@link OrderMapper} 轉換。
+ * <p>【概念】交易邊界在 Service：寫入失敗可 rollback。HTTP 狀態碼由 Controller 組裝；權限由 Security 判斷。
+ * <p>【邊界】不負責 JWT 解析、不直接回 HTTP。
  */
 @Service
 @Transactional
@@ -43,8 +43,8 @@ public class OrderService {
 
     /**
      * 【職責】建立單筆訂單；clientOrderId 已存在則拋衝突。
-     * 【技巧】先 {@code existsByClientOrderId} 再 save；衝突拋 {@link DuplicateResourceException}。
-     * 【概念】應用層先檢查可給出清楚錯誤碼；DB unique 是最後防線，兩者可並存。
+     * <p>【技巧】先 {@code existsByClientOrderId} 再 save；衝突拋 {@link DuplicateResourceException}。
+     * <p>【概念】應用層先檢查可給出清楚錯誤碼；DB unique 是最後防線，兩者可並存。
      *
      * @param request 建立請求
      * @return 已持久化訂單回應
@@ -61,8 +61,8 @@ public class OrderService {
 
     /**
      * 【職責】依 ID 查詢訂單。
-     * 【技巧】{@code @Transactional(readOnly = true)}；找不到拋 {@link ResourceNotFoundException}。
-     * 【概念】唯讀交易提示 JPA 可做讀取優化、避免意外寫入。
+     * <p>【技巧】{@code @Transactional(readOnly = true)}；找不到拋 {@link ResourceNotFoundException}。
+     * <p>【概念】唯讀交易提示 JPA 可做讀取優化、避免意外寫入。
      *
      * @param id 訂單主鍵
      * @return 訂單回應
@@ -74,8 +74,8 @@ public class OrderService {
 
     /**
      * 【職責】分頁查詢訂單（可選 symbol、status 篩選）。
-     * 【技巧】夾緊 page／size；{@link PageRequest} + 依 createdAt DESC；Stream map 成 DTO。
-     * 【概念】防禦性夾緊參數，避免前端傳異常值導致查詢失敗或一次撈太多。
+     * <p>【技巧】夾緊 page／size；{@link PageRequest} + 依 createdAt DESC；Stream map 成 DTO。
+     * <p>【概念】防禦性夾緊參數，避免前端傳異常值導致查詢失敗或一次撈太多。
      *
      * @param symbol 商品代碼（null 表示不篩選）
      * @param status 訂單狀態（null 表示不篩選）
@@ -99,8 +99,8 @@ public class OrderService {
 
     /**
      * 【職責】更新訂單欄位與狀態。
-     * 【技巧】先 findOrThrow，再覆寫欄位後 save。
-     * 【概念】clientOrderId 不在更新請求中，建立後視為不可變冪等鍵。
+     * <p>【技巧】先 findOrThrow，再覆寫欄位後 save。
+     * <p>【概念】clientOrderId 不在更新請求中，建立後視為不可變冪等鍵。
      *
      * @param id      訂單主鍵
      * @param request 更新請求
@@ -118,8 +118,8 @@ public class OrderService {
 
     /**
      * 【職責】刪除單筆訂單。
-     * 【技巧】先確認存在再 delete，避免靜默成功。
-     * 【概念】不存在時拋 404 語意例外，與「刪除成功」明確區分。
+     * <p>【技巧】先確認存在再 delete，避免靜默成功。
+     * <p>【概念】不存在時拋 404 語意例外，與「刪除成功」明確區分。
      *
      * @param id 訂單主鍵
      */
@@ -130,8 +130,8 @@ public class OrderService {
 
     /**
      * 【職責】批次建立；單筆失敗不影響其他筆，結果彙總於 {@link BatchResult}。
-     * 【技巧】{@link HashSet} 偵測批次內重複 clientOrderId；再查 DB 是否已存在。
-     * 【概念】盡力而為策略：部分失敗仍保留成功筆，呼叫端依 succeeded／failed 決定後續。
+     * <p>【技巧】{@link HashSet} 偵測批次內重複 clientOrderId；再查 DB 是否已存在。
+     * <p>【概念】盡力而為策略：部分失敗仍保留成功筆，呼叫端依 succeeded／failed 決定後續。
      *
      * @param request 批次建立請求
      * @return 成功／失敗統計與明細
@@ -162,8 +162,8 @@ public class OrderService {
 
     /**
      * 【職責】批次刪除；找不到的 ID 記錄於 failures，不拋例外。
-     * 【技巧】逐筆 {@code existsById} 再 {@code deleteById}。
-     * 【概念】與單筆 delete 不同：批次不因一筆不存在而中斷整批。
+     * <p>【技巧】逐筆 {@code existsById} 再 {@code deleteById}。
+     * <p>【概念】與單筆 delete 不同：批次不因一筆不存在而中斷整批。
      *
      * @param request 批次刪除請求
      * @return 成功／失敗統計與明細

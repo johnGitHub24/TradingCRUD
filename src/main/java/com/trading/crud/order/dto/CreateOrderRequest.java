@@ -10,9 +10,9 @@ import java.math.BigDecimal;
 
 /**
  * 【職責】建立單筆訂單請求 DTO（POST {@code /api/v1/orders} 與批次元素）。
- * 【技巧】Bean Validation：{@code @NotBlank}／{@code @NotNull}／{@code @DecimalMin}／{@code @Size}。
- * 【概念】新建狀態由 Mapper 設為 NEW，請求不帶 status，避免客戶端跳過生命週期。
- * 【邊界】不含 id、時間戳（由伺服器產生）。
+ * <p>【技巧】Bean Validation：{@code @NotBlank}／{@code @NotNull}／{@code @DecimalMin}／{@code @Size}。
+ * <p>【概念】新建狀態由 Mapper 設為 NEW，請求不帶 status，避免客戶端跳過生命週期。
+ * <p>【邊界】不含 id、時間戳（由伺服器產生）。
  */
 public class CreateOrderRequest {
 

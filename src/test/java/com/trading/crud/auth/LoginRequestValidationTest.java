@@ -16,8 +16,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * 【職責】LoginRequest Bean Validation 單元測試，與 AUTH-003 整合層同一契約。
- * 【技巧】純 Validator（無 Spring）；{@code @Tag("unit")}。
- * 【概念】缺帳密在進 AuthenticationManager 前就應被 @Valid 擋下。
+ * <p>【技巧】純 Validator（無 Spring）；{@code @Tag("unit")}。
+ * <p>【概念】缺帳密在進 AuthenticationManager 前就應被 @Valid 擋下。
  */
 @Tag("unit")
 class LoginRequestValidationTest {
@@ -38,7 +38,7 @@ class LoginRequestValidationTest {
 
     /**
      * CASE AUTH-003：缺 username／password 有違規。
-     * Given: 空欄位；When: validate；Then: 含 username 或 password 違規。
+     * <br>Given: 空欄位；When: validate；Then: 含 username 或 password 違規。
      */
     @Test
     void AUTH_003_missingRequired_hasViolations() {

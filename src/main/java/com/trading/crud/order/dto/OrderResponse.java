@@ -8,9 +8,9 @@ import java.time.OffsetDateTime;
 
 /**
  * 【職責】訂單 API 回應 DTO；由 Mapper 組裝，不直接暴露 Entity。
- * 【技巧】含伺服器產生的 id、status、時間戳；Jackson 序列化為 JSON。
- * 【概念】回應與請求分離：建立請求無 id，回應才有；避免把 JPA 代理物件直接回傳。
- * 【邊界】不含內部實作細節（如 password、懶加載關聯——本實體亦無）。
+ * <p>【技巧】含伺服器產生的 id、status、時間戳；Jackson 序列化為 JSON。
+ * <p>【概念】回應與請求分離：建立請求無 id，回應才有；避免把 JPA 代理物件直接回傳。
+ * <p>【邊界】不含內部實作細節（如 password、懶加載關聯——本實體亦無）。
  */
 public class OrderResponse {
 

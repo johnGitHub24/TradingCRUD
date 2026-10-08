@@ -24,8 +24,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * 【職責】AuthService 單元測試：登入成功簽發 JWT、錯誤帳密向上拋出。
- * 【技巧】Mock AuthenticationManager 與 JwtService，不啟動 Security Filter。
- * 【概念】與 AUTH-001 and AUTH-002 整合層同一契約：成功有 Token；失敗是 BadCredentials。
+ * <p>【技巧】Mock AuthenticationManager 與 JwtService，不啟動 Security Filter。
+ * <p>【概念】與 AUTH-001 and AUTH-002 整合層同一契約：成功有 Token；失敗是 BadCredentials。
  */
 @Tag("unit")
 @ExtendWith(MockitoExtension.class)
@@ -42,7 +42,7 @@ class AuthServiceTest {
 
     /**
      * CASE AUTH-001：合法認證後回傳 Bearer Token 與去掉 ROLE_ 的角色。
-     * Given: AuthenticationManager 回傳 ROLE_ADMIN；When: login；Then: token／role／expiresIn。
+     * <br>Given: AuthenticationManager 回傳 ROLE_ADMIN；When: login；Then: token／role／expiresIn。
      */
     @Test
     void AUTH_001_login_returnsBearerTokenAndRole() {
@@ -70,7 +70,7 @@ class AuthServiceTest {
 
     /**
      * CASE AUTH-002：帳密錯誤時 BadCredentialsException 不在 Service 被吞掉。
-     * Given: authenticate 拋 BadCredentialsException；When: login；Then: 同一例外向上傳。
+     * <br>Given: authenticate 拋 BadCredentialsException；When: login；Then: 同一例外向上傳。
      */
     @Test
     void AUTH_002_badCredentials_propagates() {

@@ -17,17 +17,17 @@ import java.util.Map;
 
 /**
  * 【職責】全域 REST 例外處理：將各類例外統一轉為 {@code application/problem+json} 與對應 HTTP 狀態碼。
- * 【技巧】{@code @RestControllerAdvice} + {@code @ExceptionHandler}；回應遵循 RFC 7807 Problem Details。
- * 【概念】避免每個 Controller 方法都寫 try-catch；前端可依 {@code errorCode}／{@code status} 統一處理錯誤。
- * 【邊界】不決定業務層拋出何種例外（由 Service 決定）；過濾鏈內 401／403 另見 Security Handler。
+ * <p>【技巧】{@code @RestControllerAdvice} + {@code @ExceptionHandler}；回應遵循 RFC 7807 Problem Details。
+ * <p>【概念】避免每個 Controller 方法都寫 try-catch；前端可依 {@code errorCode}／{@code status} 統一處理錯誤。
+ * <p>【邊界】不決定業務層拋出何種例外（由 Service 決定）；過濾鏈內 401／403 另見 Security Handler。
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     /**
      * 【職責】處理 {@code @Valid} 驗證失敗，回 400 與欄位錯誤清單。
-     * 【技巧】從 {@link MethodArgumentNotValidException} 取出 {@link FieldError} 轉成 errors 陣列。
-     * 【概念】驗證失敗屬「請求格式／約束」問題，不是業務衝突（409）或找不到（404）。
+     * <p>【技巧】從 {@link MethodArgumentNotValidException} 取出 {@link FieldError} 轉成 errors 陣列。
+     * <p>【概念】驗證失敗屬「請求格式／約束」問題，不是業務衝突（409）或找不到（404）。
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex,
@@ -44,8 +44,8 @@ public class GlobalExceptionHandler {
 
     /**
      * 【職責】處理資源不存在，回 404。
-     * 【技巧】讀取例外內的 {@code errorCode}（如 ORDER_NOT_FOUND）。
-     * 【概念】領域「找不到」與 HTTP 404 對齊，前端可直接顯示「資源不存在」。
+     * <p>【技巧】讀取例外內的 {@code errorCode}（如 ORDER_NOT_FOUND）。
+     * <p>【概念】領域「找不到」與 HTTP 404 對齊，前端可直接顯示「資源不存在」。
      */
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNotFound(ResourceNotFoundException ex,
@@ -58,8 +58,8 @@ public class GlobalExceptionHandler {
 
     /**
      * 【職責】處理資源衝突（重複），回 409。
-     * 【技巧】對應 {@link DuplicateResourceException}（如重複 clientOrderId）。
-     * 【概念】409 表示「請求語法正確，但與現有資源狀態衝突」，與 400 驗證失敗不同。
+     * <p>【技巧】對應 {@link DuplicateResourceException}（如重複 clientOrderId）。
+     * <p>【概念】409 表示「請求語法正確，但與現有資源狀態衝突」，與 400 驗證失敗不同。
      */
     @ExceptionHandler(DuplicateResourceException.class)
     public ResponseEntity<Map<String, Object>> handleDuplicate(DuplicateResourceException ex,
@@ -72,8 +72,8 @@ public class GlobalExceptionHandler {
 
     /**
      * 【職責】處理登入帳密錯誤，回 401。
-     * 【技巧】攔截 {@link BadCredentialsException}（AuthenticationManager 驗證失敗）。
-     * 【概念】與「未帶 Token」的 401 共用狀態碼，但 errorCode 為 BAD_CREDENTIALS 以便前端區分。
+     * <p>【技巧】攔截 {@link BadCredentialsException}（AuthenticationManager 驗證失敗）。
+     * <p>【概念】與「未帶 Token」的 401 共用狀態碼，但 errorCode 為 BAD_CREDENTIALS 以便前端區分。
      */
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<Map<String, Object>> handleBadCredentials(BadCredentialsException ex,
@@ -86,8 +86,8 @@ public class GlobalExceptionHandler {
 
     /**
      * 【職責】處理已認證但權限不足，回 403。
-     * 【技巧】攔截 {@link AccessDeniedException}（例如 {@code @PreAuthorize} 失敗且進入 MVC 例外路徑）。
-     * 【概念】403＝「我知道你是誰，但你不夠權限」；與 401「你是誰？」不同。
+     * <p>【技巧】攔截 {@link AccessDeniedException}（例如 {@code @PreAuthorize} 失敗且進入 MVC 例外路徑）。
+     * <p>【概念】403＝「我知道你是誰，但你不夠權限」；與 401「你是誰？」不同。
      */
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<Map<String, Object>> handleAccessDenied(AccessDeniedException ex,
@@ -100,8 +100,8 @@ public class GlobalExceptionHandler {
 
     /**
      * 【職責】處理不支援的 HTTP 方法，回 405。
-     * 【技巧】攔截 {@link HttpRequestMethodNotSupportedException}。
-     * 【概念】例如對只支援 GET 的路徑送 POST；與「路徑不存在」的 404 不同。
+     * <p>【技巧】攔截 {@link HttpRequestMethodNotSupportedException}。
+     * <p>【概念】例如對只支援 GET 的路徑送 POST；與「路徑不存在」的 404 不同。
      */
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<Map<String, Object>> handleMethodNotSupported(HttpRequestMethodNotSupportedException ex,
@@ -114,8 +114,8 @@ public class GlobalExceptionHandler {
 
     /**
      * 【職責】兜底處理未預期例外，回 500。
-     * 【技巧】最寬鬆的 {@code Exception.class} 必須放在最後，避免搶走更具體的 Handler。
-     * 【概念】對外只回「Unexpected error」，避免把堆疊細節洩漏給客戶端。
+     * <p>【技巧】最寬鬆的 {@code Exception.class} 必須放在最後，避免搶走更具體的 Handler。
+     * <p>【概念】對外只回「Unexpected error」，避免把堆疊細節洩漏給客戶端。
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleGeneral(Exception ex, HttpServletRequest request) {

@@ -22,11 +22,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 /**
  * 【職責】Spring Security 核心設定：無狀態 JWT 過濾鏈、公開路徑、方法級授權、密碼編碼與認證管理器。
- * 【技巧】{@code @EnableMethodSecurity}、{@code SessionCreationPolicy.STATELESS}、
- *         {@code addFilterBefore(JwtAuthenticationFilter, UsernamePasswordAuthenticationFilter)}。
- * 【概念】請求流程：JWT Filter 還原身分 → authorizeHttpRequests 判斷是否需登入 →
- *         {@code @PreAuthorize} 再查角色。STATELESS 表示不靠伺服器 Session，每次靠 JWT。
- * 【邊界】不負責登入 API 實作（AuthController）與 Token 簽發（JwtService）。
+ * <p>【技巧】{@code @EnableMethodSecurity}、{@code SessionCreationPolicy.STATELESS}、
+ * <br>{@code addFilterBefore(JwtAuthenticationFilter, UsernamePasswordAuthenticationFilter)}。
+ * <p>【概念】請求流程：JWT Filter 還原身分 → authorizeHttpRequests 判斷是否需登入 →
+ * <br>{@code @PreAuthorize} 再查角色。STATELESS 表示不靠伺服器 Session，每次靠 JWT。
+ * <p>【邊界】不負責登入 API 實作（AuthController）與 Token 簽發（JwtService）。
  */
 @Configuration
 @EnableMethodSecurity
@@ -45,9 +45,9 @@ public class SecurityConfig {
 
     /**
      * 【職責】組裝 HTTP 安全過濾鏈：關閉 CSRF、啟用 JWT 過濾器、設定 401／403 處理。
-     * 【技巧】REST + JWT 通常關閉 CSRF；H2 Console 需 {@code frameOptions.sameOrigin}。
-     * 【概念】公開路徑 permitAll，其餘 authenticated。未登入走 EntryPoint（401），
-     *         已登入但權限不足走 AccessDeniedHandler（403）。
+     * <p>【技巧】REST + JWT 通常關閉 CSRF；H2 Console 需 {@code frameOptions.sameOrigin}。
+     * <p>【概念】公開路徑 permitAll，其餘 authenticated。未登入走 EntryPoint（401），
+     * <br>已登入但權限不足走 AccessDeniedHandler（403）。
      *
      * @param http                        HttpSecurity 建構器
      * @param jwtAuthenticationFilter     JWT 請求過濾器
@@ -79,8 +79,8 @@ public class SecurityConfig {
 
     /**
      * 【職責】提供 BCrypt 密碼編碼器 Bean。
-     * 【技巧】{@link BCryptPasswordEncoder}；登入比對與種子資料雜湊共用同一 Bean。
-     * 【概念】BCrypt 內建 salt，相同明文每次雜湊結果不同，仍可比對成功。
+     * <p>【技巧】{@link BCryptPasswordEncoder}；登入比對與種子資料雜湊共用同一 Bean。
+     * <p>【概念】BCrypt 內建 salt，相同明文每次雜湊結果不同，仍可比對成功。
      *
      * @return PasswordEncoder 實例
      */
@@ -91,8 +91,8 @@ public class SecurityConfig {
 
     /**
      * 【職責】帳密認證管理器（登入時由 {@link com.trading.crud.auth.AuthService} 使用）。
-     * 【技巧】{@link DaoAuthenticationProvider} + {@link UserDetailsService} + PasswordEncoder。
-     * 【概念】ProviderManager 委派 Provider 完成「查使用者＋比對密碼」；與 JWT 驗證路徑分離。
+     * <p>【技巧】{@link DaoAuthenticationProvider} + {@link UserDetailsService} + PasswordEncoder。
+     * <p>【概念】ProviderManager 委派 Provider 完成「查使用者＋比對密碼」；與 JWT 驗證路徑分離。
      *
      * @param userDetailsService 使用者載入服務
      * @param passwordEncoder    密碼比對編碼器

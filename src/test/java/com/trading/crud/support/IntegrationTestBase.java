@@ -18,9 +18,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * 【職責】整合測試基底：啟動完整 Spring Boot、MockMvc、test profile，並提供登入／種子輔助方法。
- * 【技巧】{@code @SpringBootTest} + {@code @AutoConfigureMockMvc} + {@code @ActiveProfiles("test")}。
- * 【概念】子類專注寫 CASE；共用登入取 Token、ensureUser，避免每個測試重複樣板。
- * 【邊界】不含具體業務斷言（由子類測試方法負責）。
+ * <p>【技巧】{@code @SpringBootTest} + {@code @AutoConfigureMockMvc} + {@code @ActiveProfiles("test")}。
+ * <p>【概念】子類專注寫 CASE；共用登入取 Token、ensureUser，避免每個測試重複樣板。
+ * <p>【邊界】不含具體業務斷言（由子類測試方法負責）。
  */
 @Tag("integration")
 @SpringBootTest
@@ -42,8 +42,8 @@ public abstract class IntegrationTestBase {
 
     /**
      * 【職責】以帳密登入並回傳 accessToken。
-     * 【技巧】MockMvc POST /auth/login 後解析 JSON。
-     * 【概念】整合測試走真實登入路徑，確保 JWT 與 Security 設定一致。
+     * <p>【技巧】MockMvc POST /auth/login 後解析 JSON。
+     * <p>【概念】整合測試走真實登入路徑，確保 JWT 與 Security 設定一致。
      */
     protected String loginAndGetToken(String username, String password) throws Exception {
         String body = mockMvc.perform(post("/api/v1/auth/login")
@@ -67,8 +67,8 @@ public abstract class IntegrationTestBase {
 
     /**
      * 【職責】若不存在則建立測試使用者（含 BCrypt 雜湊）。
-     * 【技巧】existsByUsername 短路；PasswordEncoder.encode。
-     * 【概念】安全測試需要非 ADMIN 角色時使用，避免污染種子 admin。
+     * <p>【技巧】existsByUsername 短路；PasswordEncoder.encode。
+     * <p>【概念】安全測試需要非 ADMIN 角色時使用，避免污染種子 admin。
      */
     protected void ensureUser(String username, String rawPassword, Role role) {
         if (userRepository.existsByUsername(username)) {

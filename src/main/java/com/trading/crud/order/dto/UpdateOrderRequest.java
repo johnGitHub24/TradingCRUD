@@ -11,9 +11,9 @@ import java.math.BigDecimal;
 
 /**
  * 【職責】更新訂單請求 DTO（PUT {@code /api/v1/orders/{id}}）。
- * 【技巧】Bean Validation；可更新 symbol／side／quantity／price／status。
- * 【概念】不含 clientOrderId——建立後視為不可變冪等鍵，避免改鍵造成對帳混亂。
- * 【邊界】不負責是否允許該狀態轉移（教學簡化，直接覆寫）。
+ * <p>【技巧】Bean Validation；可更新 symbol／side／quantity／price／status。
+ * <p>【概念】不含 clientOrderId——建立後視為不可變冪等鍵，避免改鍵造成對帳混亂。
+ * <p>【邊界】不負責是否允許該狀態轉移（教學簡化，直接覆寫）。
  */
 public class UpdateOrderRequest {
 

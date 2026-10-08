@@ -15,10 +15,10 @@ import java.util.Map;
 
 /**
  * 【職責】未認證或 Token 無效時回 401，寫入 problem+json。
- * 【技巧】實作 {@link AuthenticationEntryPoint}；掛在 SecurityFilterChain。
- * 【概念】401＝「你是誰？我不知道」；403＝「我知道你是誰，但你不夠權限」。
- *         登入帳密錯誤則由 GlobalExceptionHandler 處理（BAD_CREDENTIALS）。
- * 【邊界】不處理已認證但權限不足（見 {@link RestAccessDeniedHandler}）。
+ * <p>【技巧】實作 {@link AuthenticationEntryPoint}；掛在 SecurityFilterChain。
+ * <p>【概念】401＝「你是誰？我不知道」；403＝「我知道你是誰，但你不夠權限」。
+ * <br>登入帳密錯誤則由 GlobalExceptionHandler 處理（BAD_CREDENTIALS）。
+ * <p>【邊界】不處理已認證但權限不足（見 {@link RestAccessDeniedHandler}）。
  */
 @Component
 public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
@@ -36,8 +36,8 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     /**
      * 【職責】回傳 401 Unauthorized 與 {@link ErrorCodes#UNAUTHORIZED}。
-     * 【技巧】過濾鏈階段直接寫 JSON，格式與全域例外處理器一致。
-     * 【概念】前端可依 401 導向登入頁，依 403 顯示「權限不足」。
+     * <p>【技巧】過濾鏈階段直接寫 JSON，格式與全域例外處理器一致。
+     * <p>【概念】前端可依 401 導向登入頁，依 403 顯示「權限不足」。
      */
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response,

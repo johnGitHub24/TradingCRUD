@@ -13,11 +13,11 @@ import java.time.OffsetDateTime;
 
 /**
  * 【職責】訂單 JPA 實體，對應資料表 {@code orders}。
- * 【技巧】{@code @Entity}／{@code @Table}；金額用 {@link BigDecimal} + precision／scale；
- *         {@code @CreationTimestamp}／{@code @UpdateTimestamp} 自動時間戳。
- * 【概念】Entity 只做 ORM 映射；商業規則與 DTO 轉換在 Service／Mapper。
- *         BigDecimal 避免 double 浮點誤差，對應 DB DECIMAL。
- * 【邊界】不含查詢方法（見 {@link OrderRepository}）。
+ * <p>【技巧】{@code @Entity}／{@code @Table}；金額用 {@link BigDecimal} + precision／scale；
+ * <br>{@code @CreationTimestamp}／{@code @UpdateTimestamp} 自動時間戳。
+ * <p>【概念】Entity 只做 ORM 映射；商業規則與 DTO 轉換在 Service／Mapper。
+ * <br>BigDecimal 避免 double 浮點誤差，對應 DB DECIMAL。
+ * <p>【邊界】不含查詢方法（見 {@link OrderRepository}）。
  */
 @Getter
 @Setter

@@ -15,9 +15,9 @@ import java.util.List;
 
 /**
  * 應用就緒後於 Console 印出常用 URL。開關見 application.yml → startup.info.*
- * 編碼：UTF-8 PrintStream + JVM -Dstdout.encoding=UTF-8 + IDE Console UTF-8
- * （見 eos-minimal/knowledge/startup-info-logger-encoding.md）
- * 套用：複製本檔、改 package，並貼上對應 YAML 片段（static／vite／api-only）。
+ * <br>編碼：UTF-8 PrintStream + JVM -Dstdout.encoding=UTF-8 + IDE Console UTF-8
+ * <br>（見 eos-minimal/knowledge/startup-info-logger-encoding.md）
+ * <br>套用：複製本檔、改 package，並貼上對應 YAML 片段（static／vite／api-only）。
  */
 @Component
 public class StartupInfoLogger implements ApplicationListener<ApplicationReadyEvent> {

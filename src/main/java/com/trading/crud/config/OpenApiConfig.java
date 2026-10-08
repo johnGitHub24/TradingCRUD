@@ -10,9 +10,9 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * 【職責】OpenAPI（Swagger UI）文件設定：標題、版本與 Bearer JWT 安全方案。
- * 【技巧】{@code @Bean OpenAPI}；{@code addSecurityItem} + {@code SecurityScheme.Type.HTTP} bearer。
- * 【概念】Swagger UI 預設要求帶 JWT；先登入取得 Token，再點 Authorize 貼上即可測受保護 API。
- * 【邊界】不負責個別端點的 {@code @Operation} 描述（由各 Controller 註解）。
+ * <p>【技巧】{@code @Bean OpenAPI}；{@code addSecurityItem} + {@code SecurityScheme.Type.HTTP} bearer。
+ * <p>【概念】Swagger UI 預設要求帶 JWT；先登入取得 Token，再點 Authorize 貼上即可測受保護 API。
+ * <p>【邊界】不負責個別端點的 {@code @Operation} 描述（由各 Controller 註解）。
  */
 @Configuration
 public class OpenApiConfig {
@@ -21,8 +21,8 @@ public class OpenApiConfig {
 
     /**
      * 【職責】組裝 OpenAPI 文件 Bean，含全域 JWT 安全需求。
-     * 【技巧】springdoc 讀取此 Bean 產生 {@code /v3/api-docs} 與 Swagger UI。
-     * 【概念】文件與程式碼同倉，避免 API 規格與實作漂移。
+     * <p>【技巧】springdoc 讀取此 Bean 產生 {@code /v3/api-docs} 與 Swagger UI。
+     * <p>【概念】文件與程式碼同倉，避免 API 規格與實作漂移。
      *
      * @return 設定完成的 {@link OpenAPI} 實例
      */

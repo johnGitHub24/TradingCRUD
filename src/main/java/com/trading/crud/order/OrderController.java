@@ -15,9 +15,9 @@ import java.net.URI;
 
 /**
  * 【職責】訂單 REST API 入口：收參數（含 {@code @Valid}）、轉交 {@link OrderService}、組 HTTP 回應。
- * 【技巧】薄 Controller；{@code @PreAuthorize("hasRole('ADMIN')")} 保護寫入；基底 {@code /api/v1/orders}。
- * 【概念】{@code @Valid} 失敗由全域處理器回 400；角色檢查在方法執行「之前」完成。
- * 【邊界】不負責 clientOrderId 唯一性、Entity 轉換、分頁計算（皆在 Service）。
+ * <p>【技巧】薄 Controller；{@code @PreAuthorize("hasRole('ADMIN')")} 保護寫入；基底 {@code /api/v1/orders}。
+ * <p>【概念】{@code @Valid} 失敗由全域處理器回 400；角色檢查在方法執行「之前」完成。
+ * <p>【邊界】不負責 clientOrderId 唯一性、Entity 轉換、分頁計算（皆在 Service）。
  */
 @Tag(name = "Orders", description = "訂單 CRUD（ADMIN 可寫入，已登入可讀取）")
 @RestController
@@ -33,8 +33,8 @@ public class OrderController {
 
     /**
      * 【職責】建立單筆訂單；成功回 201 + Location。
-     * 【技巧】{@code ResponseEntity.created(location)}；Location 用 {@link ServletUriComponentsBuilder} 組裝。
-     * 【概念】REST 慣例：新建資源應回 201 並指出新資源 URL。重複 clientOrderId → Service 拋衝突 → 409。
+     * <p>【技巧】{@code ResponseEntity.created(location)}；Location 用 {@link ServletUriComponentsBuilder} 組裝。
+     * <p>【概念】REST 慣例：新建資源應回 201 並指出新資源 URL。重複 clientOrderId → Service 拋衝突 → 409。
      *
      * @param request 建立訂單請求
      * @return 已建立訂單與 Location header
@@ -54,8 +54,8 @@ public class OrderController {
 
     /**
      * 【職責】依 ID 查詢單筆訂單。
-     * 【技巧】{@code @PathVariable}；不存在時由全域例外處理回 404。
-     * 【概念】讀取端點不需 ADMIN，已登入即可（SecurityConfig 的 authenticated）。
+     * <p>【技巧】{@code @PathVariable}；不存在時由全域例外處理回 404。
+     * <p>【概念】讀取端點不需 ADMIN，已登入即可（SecurityConfig 的 authenticated）。
      *
      * @param id 訂單主鍵
      * @return 訂單詳情
@@ -68,8 +68,8 @@ public class OrderController {
 
     /**
      * 【職責】分頁列出訂單（可選 symbol、status 篩選）。
-     * 【技巧】{@code @RequestParam} 可選參數；預設 page=0、size=20。
-     * 【概念】分頁避免一次回傳全表；size 上限由 Service 再夾緊到 100。
+     * <p>【技巧】{@code @RequestParam} 可選參數；預設 page=0、size=20。
+     * <p>【概念】分頁避免一次回傳全表；size 上限由 Service 再夾緊到 100。
      *
      * @param symbol 商品代碼（可選）
      * @param status 訂單狀態（可選）
@@ -89,8 +89,8 @@ public class OrderController {
 
     /**
      * 【職責】更新訂單（含狀態）。
-     * 【技巧】PUT + {@code @PreAuthorize}；body 經 {@code @Valid}。
-     * 【概念】本教學允許直接改 status；真實撮合系統通常由引擎驅動狀態，而非客戶端任意 PUT。
+     * <p>【技巧】PUT + {@code @PreAuthorize}；body 經 {@code @Valid}。
+     * <p>【概念】本教學允許直接改 status；真實撮合系統通常由引擎驅動狀態，而非客戶端任意 PUT。
      *
      * @param id      訂單主鍵
      * @param request 更新欄位
@@ -105,8 +105,8 @@ public class OrderController {
 
     /**
      * 【職責】刪除單筆訂單，回 204 No Content。
-     * 【技巧】{@code ResponseEntity.noContent()}；刪除成功無 body。
-     * 【概念】204 表示成功但無回傳內容；之後再 GET 同一 id 應為 404。
+     * <p>【技巧】{@code ResponseEntity.noContent()}；刪除成功無 body。
+     * <p>【概念】204 表示成功但無回傳內容；之後再 GET 同一 id 應為 404。
      *
      * @param id 訂單主鍵
      * @return HTTP 204

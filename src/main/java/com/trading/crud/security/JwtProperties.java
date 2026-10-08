@@ -4,9 +4,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
  * 【職責】JWT 外部化設定（{@code app.jwt.*}）：secret、過期分鐘、issuer。
- * 【技巧】{@code @ConfigurationProperties}；由 SecurityConfig {@code @EnableConfigurationProperties} 啟用。
- * 【概念】改 secret／過期時間不需改程式，重啟即可；正式環境密鑰務必用環境變數注入。
- * 【邊界】不含簽發／驗證邏輯（見 {@link JwtService}）。
+ * <p>【技巧】{@code @ConfigurationProperties}；由 SecurityConfig {@code @EnableConfigurationProperties} 啟用。
+ * <p>【概念】改 secret／過期時間不需改程式，重啟即可；正式環境密鑰務必用環境變數注入。
+ * <p>【邊界】不含簽發／驗證邏輯（見 {@link JwtService}）。
  */
 @ConfigurationProperties(prefix = "app.jwt")
 public class JwtProperties {

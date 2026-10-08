@@ -16,8 +16,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * 【職責】訂單單筆 CRUD 整合測試：建立／查詢／驗證／更新／重複／刪除／分頁。
- * 【技巧】MockMvc + ADMIN JWT + fixture JSON；每測前清空 orders。
- * 【概念】端到端驗證 HTTP 契約與 DB 副作用（count、404）。
+ * <p>【技巧】MockMvc + ADMIN JWT + fixture JSON；每測前清空 orders。
+ * <p>【概念】端到端驗證 HTTP 契約與 DB 副作用（count、404）。
  */
 class OrderCrudIntegrationTest extends IntegrationTestBase {
 
@@ -44,7 +44,7 @@ class OrderCrudIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE ORDER-001 / DTO-001：建立成功回 201、status=NEW。
-     * Given: 合法 body；When: POST /orders；Then: 201 + DB 1 筆。
+     * <br>Given: 合法 body；When: POST /orders；Then: 201 + DB 1 筆。
      */
     @Test
     void ORDER_001_create_returns201WithLocation() throws Exception {
@@ -62,7 +62,7 @@ class OrderCrudIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE ORDER-002：依 id 查詢回 200。
-     * Given: 已建立訂單；When: GET /orders/{id}；Then: 200 + symbol。
+     * <br>Given: 已建立訂單；When: GET /orders/{id}；Then: 200 + symbol。
      */
     @Test
     void ORDER_002_getById_returns200() throws Exception {
@@ -76,7 +76,7 @@ class OrderCrudIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE ORDER-003 / DTO-002：缺必填回 400，DB 不變。
-     * Given: 缺欄位 body；When: POST；Then: 400、count=0。
+     * <br>Given: 缺欄位 body；When: POST；Then: 400、count=0。
      */
     @Test
     void ORDER_003_missingRequired_returns400() throws Exception {
@@ -92,7 +92,7 @@ class OrderCrudIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE ORDER-004 / DTO-003：格式非法回 400。
-     * Given: 非法格式 body；When: POST；Then: 400 VALIDATION_FAILED。
+     * <br>Given: 非法格式 body；When: POST；Then: 400 VALIDATION_FAILED。
      */
     @Test
     void ORDER_004_invalidFormat_returns400() throws Exception {
@@ -106,7 +106,7 @@ class OrderCrudIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE ORDER-005：更新成功回 200。
-     * Given: 已有訂單；When: PUT；Then: symbol/side/status 已變更。
+     * <br>Given: 已有訂單；When: PUT；Then: symbol/side/status 已變更。
      */
     @Test
     void ORDER_005_update_returns200() throws Exception {
@@ -124,7 +124,7 @@ class OrderCrudIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE ORDER-006 / SVC-001：重複 clientOrderId 回 409。
-     * Given: 同 clientOrderId 已存在；When: 再 POST；Then: 409 DUPLICATE_ORDER、仍 1 筆。
+     * <br>Given: 同 clientOrderId 已存在；When: 再 POST；Then: 409 DUPLICATE_ORDER、仍 1 筆。
      */
     @Test
     void ORDER_006_duplicateClientOrderId_returns409() throws Exception {
@@ -142,7 +142,7 @@ class OrderCrudIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE ORDER-007：刪除回 204，再查 404。
-     * Given: 已有訂單；When: DELETE 再 GET；Then: 204 後 ORDER_NOT_FOUND。
+     * <br>Given: 已有訂單；When: DELETE 再 GET；Then: 204 後 ORDER_NOT_FOUND。
      */
     @Test
     void ORDER_007_delete_returns204ThenNotFound() throws Exception {
@@ -158,7 +158,7 @@ class OrderCrudIntegrationTest extends IntegrationTestBase {
 
     /**
      * CASE ORDER-008：列表回分頁 meta。
-     * Given: 1 筆訂單；When: GET ?page=0&size=10；Then: data 陣列 + meta.total=1。
+     * <br>Given: 1 筆訂單；When: GET ?page=0&size=10；Then: data 陣列 + meta.total=1。
      */
     @Test
     void ORDER_008_list_returnsPagedMeta() throws Exception {

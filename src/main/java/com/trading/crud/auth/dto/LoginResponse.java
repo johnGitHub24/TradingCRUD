@@ -2,10 +2,10 @@ package com.trading.crud.auth.dto;
 
 /**
  * 【職責】登入成功回應 DTO：回傳 JWT、過期秒數與使用者基本資訊。
- * 【技巧】由 {@link com.trading.crud.auth.AuthService#login} 組裝；前端後續請求放
- *         {@code Authorization: Bearer <accessToken>}。
- * 【概念】Token 類型固定為 Bearer（OAuth2 慣例）。角色不含 {@code ROLE_} 前綴，方便 UI 顯示。
- * 【邊界】不負責 Token 驗證或刷新（本專案無 refresh token）。
+ * <p>【技巧】由 {@link com.trading.crud.auth.AuthService#login} 組裝；前端後續請求放
+ * <br>{@code Authorization: Bearer <accessToken>}。
+ * <p>【概念】Token 類型固定為 Bearer（OAuth2 慣例）。角色不含 {@code ROLE_} 前綴，方便 UI 顯示。
+ * <p>【邊界】不負責 Token 驗證或刷新（本專案無 refresh token）。
  */
 public class LoginResponse {
 

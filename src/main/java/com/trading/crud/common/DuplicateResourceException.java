@@ -2,9 +2,9 @@ package com.trading.crud.common;
 
 /**
  * 【職責】資源重複（衝突）例外，例如 clientOrderId 已存在。
- * 【技巧】攜帶 {@link ErrorCodes} 機器可讀碼；由 {@link GlobalExceptionHandler} 轉為 HTTP 409。
- * 【概念】Service 拋「領域例外」而非直接回 HTTP，讓同一規則可被 REST、批次、未來排程共用。
- * 【邊界】不負責組裝 Problem Details JSON（由全域處理器負責）。
+ * <p>【技巧】攜帶 {@link ErrorCodes} 機器可讀碼；由 {@link GlobalExceptionHandler} 轉為 HTTP 409。
+ * <p>【概念】Service 拋「領域例外」而非直接回 HTTP，讓同一規則可被 REST、批次、未來排程共用。
+ * <p>【邊界】不負責組裝 Problem Details JSON（由全域處理器負責）。
  */
 public class DuplicateResourceException extends RuntimeException {
 

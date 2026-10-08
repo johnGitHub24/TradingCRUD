@@ -12,9 +12,9 @@ import org.springframework.stereotype.Component;
 
 /**
  * 【職責】啟動時種子資料：確保存在預設 ADMIN 帳號。
- * 【技巧】實作 {@link CommandLineRunner}；僅在 {@code existsByUsername} 為 false 時建立；密碼經 {@link PasswordEncoder} 雜湊。
- * 【概念】適合放「初始化資料」邏輯。密碼絕不可明文儲存；已存在帳號不重設密碼，避免每次重啟覆寫。
- * 【邊界】不負責一般使用者註冊 API；正式環境請用環境變數覆寫 {@code app.admin.*}。
+ * <p>【技巧】實作 {@link CommandLineRunner}；僅在 {@code existsByUsername} 為 false 時建立；密碼經 {@link PasswordEncoder} 雜湊。
+ * <p>【概念】適合放「初始化資料」邏輯。密碼絕不可明文儲存；已存在帳號不重設密碼，避免每次重啟覆寫。
+ * <p>【邊界】不負責一般使用者註冊 API；正式環境請用環境變數覆寫 {@code app.admin.*}。
  */
 @Component
 public class DataSeeder implements CommandLineRunner {
@@ -41,8 +41,8 @@ public class DataSeeder implements CommandLineRunner {
 
     /**
      * 【職責】應用啟動後執行種子邏輯。
-     * 【技巧】{@link CommandLineRunner#run} 在 Spring 容器就緒後執行一次。
-     * 【概念】比在建構子寫入 DB 更安全，因為此時 Bean 與交易管理都已就緒。
+     * <p>【技巧】{@link CommandLineRunner#run} 在 Spring 容器就緒後執行一次。
+     * <p>【概念】比在建構子寫入 DB 更安全，因為此時 Bean 與交易管理都已就緒。
      *
      * @param args 命令列參數（未使用）
      */

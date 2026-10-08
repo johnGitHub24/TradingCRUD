@@ -2,10 +2,10 @@ package com.trading.crud.common;
 
 /**
  * 【職責】API 錯誤碼常數，寫入 Problem Details 的 {@code errorCode} 欄位。
- * 【技巧】與 {@link GlobalExceptionHandler}、領域例外搭配；字串常數集中管理避免拼錯。
- * 【概念】HTTP status（404、409）告訴前端「錯誤類型」；errorCode 提供更細業務語意，
- *         方便顯示不同訊息或做國際化。
- * 【邊界】不含 HTTP 狀態碼本身（狀態碼由 Handler 決定）。
+ * <p>【技巧】與 {@link GlobalExceptionHandler}、領域例外搭配；字串常數集中管理避免拼錯。
+ * <p>【概念】HTTP status（404、409）告訴前端「錯誤類型」；errorCode 提供更細業務語意，
+ * <br>方便顯示不同訊息或做國際化。
+ * <p>【邊界】不含 HTTP 狀態碼本身（狀態碼由 Handler 決定）。
  */
 public final class ErrorCodes {
 

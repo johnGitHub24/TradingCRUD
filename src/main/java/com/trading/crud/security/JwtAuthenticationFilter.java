@@ -18,10 +18,10 @@ import java.util.List;
 
 /**
  * 【職責】JWT Bearer Token 請求過濾器：驗證後寫入 {@link SecurityContextHolder}。
- * 【技巧】繼承 {@link OncePerRequestFilter}；讀 {@code Authorization: Bearer ...}；
- *         建立 {@link UsernamePasswordAuthenticationToken}（權限加 {@code ROLE_} 前綴）。
- * 【概念】每個請求執行一次。無 Token 或無效時不在此擋下，由後續授權階段回 401。
- * 【邊界】不負責登入發 Token、403／401 JSON 組裝（EntryPoint／AccessDeniedHandler）。
+ * <p>【技巧】繼承 {@link OncePerRequestFilter}；讀 {@code Authorization: Bearer ...}；
+ * <br>建立 {@link UsernamePasswordAuthenticationToken}（權限加 {@code ROLE_} 前綴）。
+ * <p>【概念】每個請求執行一次。無 Token 或無效時不在此擋下，由後續授權階段回 401。
+ * <p>【邊界】不負責登入發 Token、403／401 JSON 組裝（EntryPoint／AccessDeniedHandler）。
  */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -41,8 +41,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     /**
      * 【職責】每個請求執行一次：有合法 Bearer Token 時建立 Authentication。
-     * 【技巧】{@code jwtService.isValid} 通過後寫入 SecurityContext；最後必須 {@code filterChain.doFilter}。
-     * 【概念】Filter 只「還原身分」，是否允許存取由 authorizeHttpRequests／@PreAuthorize 決定。
+     * <p>【技巧】{@code jwtService.isValid} 通過後寫入 SecurityContext；最後必須 {@code filterChain.doFilter}。
+     * <p>【概念】Filter 只「還原身分」，是否允許存取由 authorizeHttpRequests／@PreAuthorize 決定。
      *
      * @param request     HTTP 請求
      * @param response    HTTP 回應

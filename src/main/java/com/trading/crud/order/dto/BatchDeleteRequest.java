@@ -7,9 +7,9 @@ import java.util.List;
 
 /**
  * 【職責】批次刪除訂單請求 DTO（DELETE {@code /api/v1/orders/batch}）。
- * 【技巧】{@code @NotEmpty} + {@code @Size(max = 500)} 限制 ID 清單。
- * 【概念】只傳主鍵清單即可刪除；不存在的 ID 會出現在 {@link BatchResult#getFailures()}。
- * 【邊界】不含刪除結果（由 Service 回傳 BatchResult）。
+ * <p>【技巧】{@code @NotEmpty} + {@code @Size(max = 500)} 限制 ID 清單。
+ * <p>【概念】只傳主鍵清單即可刪除；不存在的 ID 會出現在 {@link BatchResult#getFailures()}。
+ * <p>【邊界】不含刪除結果（由 Service 回傳 BatchResult）。
  */
 public class BatchDeleteRequest {
 

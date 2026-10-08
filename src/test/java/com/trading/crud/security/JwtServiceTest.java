@@ -8,8 +8,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * 【職責】JwtService 單元測試：簽發內容、竄改失效、不同密鑰失效。
- * 【技巧】手動 new JwtProperties／JwtService，不啟動 Spring。
- * 【概念】保護「無狀態 Token」核心：簽章與密鑰正確性。
+ * <p>【技巧】手動 new JwtProperties／JwtService，不啟動 Spring。
+ * <p>【概念】保護「無狀態 Token」核心：簽章與密鑰正確性。
  */
 @Tag("unit")
 class JwtServiceTest {
@@ -27,7 +27,7 @@ class JwtServiceTest {
 
     /**
      * CASE JWT-001 / AUTH-004 / AUTH-005 / SEC-001：合法 Token 可解析；無／無效 Token 由整合層回 401。
-     * Given: generateToken(admin, ADMIN)；When: isValid／extract；Then: 有效且欄位正確。
+     * <br>Given: generateToken(admin, ADMIN)；When: isValid／extract；Then: 有效且欄位正確。
      */
     @Test
     void JWT_001_generateToken_carriesSubjectAndRole() {
@@ -41,8 +41,8 @@ class JwtServiceTest {
 
     /**
      * CASE JWT-002 / SEC-004：竄改 Token 尾端 → isValid=false（整合層對無效 Token 回 401）。
-     * Given: 合法 Token 改最後兩字元；When: isValid；Then: false。
-     * 【技巧驗證】簽章驗證失敗被吞掉回 false，不拋堆疊給呼叫端。
+     * <br>Given: 合法 Token 改最後兩字元；When: isValid；Then: false。
+     * <p>【技巧驗證】簽章驗證失敗被吞掉回 false，不拋堆疊給呼叫端。
      */
     @Test
     void JWT_002_tamperedToken_isInvalid() {
@@ -54,7 +54,7 @@ class JwtServiceTest {
 
     /**
      * CASE JWT-003 / SEC-004：不同 secret 簽出的 Token 對本服務無效。
-     * Given: 另一把密鑰簽發；When: 本 jwtService.isValid；Then: false。
+     * <br>Given: 另一把密鑰簽發；When: 本 jwtService.isValid；Then: false。
      */
     @Test
     void JWT_003_tokenSignedWithDifferentSecret_isInvalid() {
