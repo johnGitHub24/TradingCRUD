@@ -33,6 +33,8 @@
           <i class="bi bi-graph-up-arrow me-2"></i>TradingCRUD
         </span>
         <div class="d-flex align-items-center gap-3 text-white">
+          <a class="btn btn-outline-light btn-sm" href="/docs/glossary.html" target="_blank" rel="noopener" data-testid="nav-glossary">名詞小辭典</a>
+          <a class="btn btn-warning btn-sm" href="/manual/%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8A.html" target="_blank" rel="noopener" data-testid="nav-manual">操作手冊</a>
           <!-- 雙大括號 {{ }} 是文字插值，顯示 auth store 中的 username、role -->
           <span class="small">
             <i class="bi bi-person-circle me-1"></i>{{ auth.username }}

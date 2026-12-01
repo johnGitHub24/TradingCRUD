@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradingCRUD 操作手冊</title>
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#26384a;--fg:#e6edf3;--muted:#8b9cb3;--acc:#4da3ff;--red:#ff3b30}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}a{color:var(--acc)}code{background:#0b1218;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:.88em}
+header.cover{border-bottom:1px solid var(--line);margin-bottom:16px}header.cover h1{margin:.2em 0 0}.muted{color:var(--muted)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 20px;margin:16px 0}nav.toc ol ol{font-size:.92em}
+table.acc{border-collapse:collapse;width:100%;margin:8px 0 20px}table.acc td,table.acc th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+#overview{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+.ov-chapter{border:1px dashed var(--line);border-radius:10px;padding:10px 12px}.ov-ch-title{font-weight:700;margin-bottom:8px}
+.ov-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ov-arrow,.ov-down{color:var(--acc);font-weight:700;font-size:20px}.ov-down{text-align:center;line-height:1.6}
+.ov-node{display:flex;flex-direction:column;width:170px;background:#0b1218;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--fg);font-size:13px}
+.ov-node:hover{border-color:var(--acc)}.ov-node img{width:100%;height:96px;object-fit:cover;object-position:top}.ov-node span{padding:4px 8px}
+.ov-state{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.oc-ends{display:flex;gap:10px;flex-wrap:wrap}.oc{display:flex;flex-direction:column;min-width:190px;padding:8px 14px;border-radius:10px;text-decoration:none;color:#fff;font-size:13px}
+.oc b{font-size:15px}.oc-ok{background:#2f855a}.oc-warn{background:#b45309}
+.chapter>h2{border-left:5px solid var(--acc);padding-left:10px;margin-top:40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0}
+.step h3{margin:0 0 4px}.step .no{display:inline-block;background:var(--acc);color:#04111f;border-radius:6px;padding:0 8px;margin-right:8px;font-size:.9em}
+.purpose{color:#c9d6e3}.shot img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+h4{margin:12px 0 4px;color:var(--acc)}ol.callouts{list-style:none;padding-left:0}ol.callouts li{margin:6px 0;display:flex;gap:8px}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;text-align:center;line-height:24px}
+.case{display:inline-block;background:#0b1218;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px;margin:2px 0}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+</style></head><body><div class="wrap">
+<header class="cover"><h1>TradingCRUD 操作手冊</h1><p class="muted">Vue 3 + Vite 前台：JWT 登入 → 訂單 CRUD 列表（自動截圖產生）</p>
+<p class="muted">產生時間 2026/11/27 18:00:04 · 環境 <code>http://localhost:5173</code> · 截圖由 <code>docs/run-manual.ps1</code> 自動操作瀏覽器取得 · <a href="/">回首頁</a></p></header>
+<h2>前置條件</h2><table class="acc"><tr><th>項目</th><th>值</th><th>說明</th></tr><tr><td>前台</td><td><code>http://localhost:5173/login</code></td><td><code>cd frontend &amp;&amp; npm run dev</code>（Vite）</td></tr><tr><td>後端</td><td><code>http://localhost:8083</code></td><td>Gradle <code>bootRun</code>（勿對 *Application 綠箭頭）；H2 dev</td></tr><tr><td>驗證</td><td><code>check.ps1</code></td><td>單元＋整合不進本手冊</td></tr></table>
+<h2>帳號</h2><table class="acc"><tr><th>帳號</th><th>密碼</th><th>角色</th><th>說明</th></tr><tr><td><code>admin</code></td><td><code>admin123</code></td><td>ADMIN</td><td>可新增／編輯／刪除／批次操作</td></tr></table>
+<section id="overview"><h2>導覽圖</h2><p class="muted">依畫面使用順序排列；點任一縮圖跳到該步驟說明。</p><div class="ov-chapter"><div class="ov-ch-title">1. 開始：登入</div><div class="ov-steps"><a class="ov-node" href="#step-login"><img src="shots/01-login.png" alt=""><span><b>1.1</b> 登入頁</span></a></div></div><div class="ov-down">↓</div><div class="ov-chapter"><div class="ov-ch-title">2. 訂單管理：列表、篩選、新增</div><div class="ov-steps"><a class="ov-node" href="#step-orders-overview"><img src="shots/02-orders-overview.png" alt=""><span><b>2.1</b> 訂單列表全貌</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-filter"><img src="shots/03-filter.png" alt=""><span><b>2.2</b> 以標的／狀態篩選</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-create-modal"><img src="shots/04-create-modal.png" alt=""><span><b>2.3</b> 新增訂單 Modal（僅 ADMIN）</span></a></div></div></section>
+<nav class="toc"><h2>目錄</h2><ol><li><a href="#ch-start">1. 開始：登入</a><ol><li><a href="#step-login">1.1 登入頁</a></li></ol></li><li><a href="#ch-orders">2. 訂單管理：列表、篩選、新增</a><ol><li><a href="#step-orders-overview">2.1 訂單列表全貌</a></li><li><a href="#step-filter">2.2 以標的／狀態篩選</a></li><li><a href="#step-create-modal">2.3 新增訂單 Modal（僅 ADMIN）</a></li></ol></li></ol></nav>
+<section class="chapter" id="ch-start"><h2>1. 開始：登入</h2>
+    <article class="step" id="step-login">
+  <h3><span class="no">1.1</span>登入頁</h3>
+  <p class="purpose">所有訂單功能都要先登入（JWT HS256）；401 只在登入頁顯示錯誤，不觸發全域登出。</p>
+  <a class="shot" href="shots/01-login.png" target="_blank"><img src="shots/01-login.png" alt="登入頁" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>帳號欄：預設測試帳號 admin</li><li><span class="num">2</span>密碼欄：admin123</li><li><span class="num">3</span>登入：成功後寫入 JWT 並導向訂單頁</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>開啟 http://localhost:5173/login</li><li>輸入 admin／admin123</li><li>按「登入」</li></ol><h4>預期結果</h4><p>導向 /orders，導覽列顯示 admin 與 ADMIN 角色徽章。</p>
+      <h4>API／驗收案例</h4><p><code>POST /api/v1/auth/login</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article></section>
+<section class="chapter" id="ch-orders"><h2>2. 訂單管理：列表、篩選、新增</h2>
+    <article class="step" id="step-orders-overview">
+  <h3><span class="no">2.1</span>訂單列表全貌</h3>
+  <p class="purpose">登入後的主工作區：篩選區在上、表格在中、分頁在下。</p>
+  <a class="shot" href="shots/02-orders-overview.png" target="_blank"><img src="shots/02-orders-overview.png" alt="訂單列表全貌" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>名詞小辭典：本倉專有名詞白話表（導覽列最前）</li><li><span class="num">2</span>操作手冊：新分頁開啟本手冊</li><li><span class="num">3</span>篩選：標的（需按「查詢」才送出）</li><li><span class="num">4</span>訂單表：ADMIN 多出勾選與操作欄</li><li><span class="num">5</span>分頁 footer：總筆數、上一頁／下一頁</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>登入後自動進入訂單管理</li><li>確認表格有資料（H2 seed）</li></ol><h4>預期結果</h4><p>看到訂單表與「共 N 筆」。</p>
+      <h4>API／驗收案例</h4><p><code>GET /api/v1/orders?page=&amp;size=&amp;symbol=&amp;status=</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article>
+<article class="step" id="step-filter">
+  <h3><span class="no">2.2</span>以標的／狀態篩選</h3>
+  <p class="purpose">輸入框只更新 filters，不自動查詢；點「查詢」才 GET 一次，減少請求。</p>
+  <a class="shot" href="shots/03-filter.png" target="_blank"><img src="shots/03-filter.png" alt="以標的／狀態篩選" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>輸入標的 BTCUSDT</li><li><span class="num">2</span>按「查詢」才呼叫 API（手動搜尋模式）</li><li><span class="num">3</span>表格只剩符合條件的列</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>標的欄輸入 BTCUSDT</li><li>按「查詢」</li></ol><h4>預期結果</h4><p>GET /api/v1/orders HTTP 200；列表更新。</p>
+      <h4>API／驗收案例</h4><p><code>GET /api/v1/orders?symbol=BTCUSDT</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article>
+<article class="step" id="step-create-modal">
+  <h3><span class="no">2.3</span>新增訂單 Modal（僅 ADMIN）</h3>
+  <p class="purpose">新增與編輯共用同一個 Modal；一般 USER 看不到「新增訂單」按鈕。</p>
+  <a class="shot" href="shots/04-create-modal.png" target="_blank"><img src="shots/04-create-modal.png" alt="新增訂單 Modal（僅 ADMIN）" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>Modal 標題：新增訂單（編輯時同一個表單）</li><li><span class="num">2</span>客戶單號、標的、方向、數量、價格</li><li><span class="num">3</span>儲存：POST 建單；clientOrderId 重複會被後端擋</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>按右上「新增訂單」</li><li>填寫欄位後按「儲存」（本手冊只示範開啟，不送出）</li></ol><h4>預期結果</h4><p>Modal 開啟；取消即可關閉，不影響資料。</p>
+      <h4>API／驗收案例</h4><p><code>POST /api/v1/orders（本步不送出）</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article></section>
+<footer><p>重新產生：先啟動服務（見前置條件），再執行 <code>.\docs\run-manual.ps1</code>。劇本在 <code>docs/manual/flows.mjs</code>；畫面元素改名時產生會失敗並留下 <code>shots/_fail-*.png</code>。</p>
+<p>ID、數字是本次執行時抓到的值，每次重跑會不同。</p></footer>
+</div></body></html>

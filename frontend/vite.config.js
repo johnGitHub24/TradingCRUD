@@ -18,6 +18,8 @@
  */
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
+// EOS 機制 5：/manual/* → ../docs/manual（自動截圖操作手冊；導覽列 nav-manual 的落點）
+import manualDocs from './vite-manual-docs.js';
 
 export default defineConfig({
   /**
@@ -25,7 +27,7 @@ export default defineConfig({
    * @vitejs/plugin-vue：讓 Vite 能解析 .vue 單檔元件（SFC = Single File Component）
    * 沒有這個外掛，import App from './App.vue' 會編譯失敗
    */
-  plugins: [vue()],
+  plugins: [vue(), manualDocs()],
 
   /**
    * server — 開發模式（npm run dev）專用設定

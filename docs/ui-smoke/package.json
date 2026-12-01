@@ -1,0 +1,9 @@
+{
+  "name": "trading-crud-ui-smoke",
+  "private": true,
+  "type": "module",
+  "description": "Local puppeteer for docs/run-manual.ps1 (EOS mechanism 5; not part of gradlew check)",
+  "dependencies": {
+    "puppeteer": "24.42.0"
+  }
+}
