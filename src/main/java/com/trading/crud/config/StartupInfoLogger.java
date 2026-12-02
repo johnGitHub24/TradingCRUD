@@ -80,7 +80,7 @@ public class StartupInfoLogger implements ApplicationListener<ApplicationReadyEv
             if (auth) {
                 out.printf("║   預設帳號     %s / %s%n",
                         env.getProperty("startup.info.default-user", "admin"),
-                        env.getProperty("startup.info.default-pass", "admin123"));
+                        env.getProperty("startup.info.default-pass", "(見 .env 的 ADMIN_PASSWORD)"));
             }
         }
 

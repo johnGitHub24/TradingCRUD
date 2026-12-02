@@ -13,8 +13,8 @@ public class AdminProperties {
 
     /** 種子管理員帳號，預設 admin */
     private String username = "admin";
-    /** 種子管理員密碼，預設 admin123 */
-    private String password = "admin123";
+    /** 種子管理員密碼（B 級 Demo 帳密）：無程式內預設，由 .env／環境變數 ADMIN_PASSWORD 經 yml 綁定 */
+    private String password;
 
     public String getUsername() {
         return username;

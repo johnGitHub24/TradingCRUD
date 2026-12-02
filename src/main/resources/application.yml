@@ -2,6 +2,9 @@ server:
   port: 8083
 
 spring:
+  config:
+    # 機密＝.env（EOS security.md §機密與 .env SOP）；單層為專案根，../ 為保險（工作目錄若落在子目錄）
+    import: optional:file:./.env[.properties],optional:file:../.env[.properties]
   application:
     name: trading-crud
   datasource:
@@ -23,13 +26,14 @@ spring:
 
 app:
   jwt:
-    # HS256 secret（至少 32 bytes）；正式環境請以環境變數覆寫
-    secret: ${JWT_SECRET:trading-crud-dev-secret-key-change-me-please-32bytes}
+    # HS256 secret（至少 32 bytes）；A 級機密：來自 .env／環境變數，無預設（缺值＝啟動失敗）
+    secret: ${APP_JWT_SECRET}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
     issuer: trading-crud
   admin:
     username: ${ADMIN_USERNAME:admin}
-    password: ${ADMIN_PASSWORD:admin123}
+    # B 級 Demo 帳密：字面值只在 env.example，yml 無預設
+    password: ${ADMIN_PASSWORD}
 
 management:
   endpoints:
@@ -50,7 +54,7 @@ startup:
     home-path: /orders
     login-path: /login
     default-user: admin
-    default-pass: admin123
+    default-pass: ${ADMIN_PASSWORD}   # B 級 Demo 帳密（banner 示範用），來自 .env
     probe: true
 
 springdoc:
